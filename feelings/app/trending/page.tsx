@@ -165,13 +165,13 @@ export default function TrendingPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
-            className="text-6xl md:text-8xl lg:text-9xl font-black leading-tight mb-6"
+            className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight mb-6"
           >
             <span className="bg-gradient-to-r from-[var(--accent)] via-pink-500 to-red-500 bg-clip-text text-transparent animate-pulse">
               TRENDING
             </span>
             <br />
-            <span className="text-[var(--text)] text-5xl md:text-7xl">
+            <span className="text-[var(--text)] text-4xl md:text-6xl">
               Everything That's
             </span>
             <br />
@@ -209,27 +209,14 @@ export default function TrendingPage() {
             </Link>
           </motion.div>
 
-          {/* Live indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="mt-12 flex items-center justify-center gap-2"
-          >
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-3 h-3 bg-red-500 rounded-full"
-            />
-            <span className="text-sm font-semibold text-red-500">LIVE UPDATES</span>
-          </motion.div>
+              
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
       </section>
 
       {/* POPULAR ON FEELINGS - Special Categories */}
-      <section id="popular" className="px-6 max-w-7xl mx-auto mt-24">
+      <section id="popular" className="px-6 max-w-7xl mx-auto mt-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

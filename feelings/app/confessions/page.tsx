@@ -246,32 +246,14 @@ export default function ConfessionsPage() {
             </Link>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-12 flex flex-wrap justify-center items-center gap-6 text-sm text-[var(--text-light)]"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-green-500">✓</span>
-              <span>Completely Anonymous</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-green-500">✓</span>
-              <span>No Judgment</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-green-500">✓</span>
-              <span>Safe Space</span>
-            </div>
-          </motion.div>
+         
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
       </section>
 
       {/* QUICK STATS */}
-      <section className="px-6 max-w-7xl mx-auto -mt-20 relative z-10">
+      <section className="px-6 max-w-7xl mx-auto mt-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -6,11 +6,14 @@ import HeartParticles from "@/components/HeartParticles";
 import { STORIES } from "@/data/stories";
 import StoryCard from "@/components/StoryCard";
 import Footer from "@/components/Footer";
+import DailyPrompt from "@/components/DailyPrompt";
+import { GUIDES } from "@/data/guides";
 import { useState } from "react";
 
 const featuredStory = STORIES[0];
 const trendingStories = STORIES.slice(1, 4).sort((a, b) => b.likes - a.likes);
 const mostLoved = [...STORIES].sort((a, b) => b.likes - a.likes).slice(0, 3);
+const featuredGuides = GUIDES.slice(0, 3);
 
 const stats = [
   { label: "Stories", value: STORIES.length, icon: "📖", color: "from-pink-500/20 to-rose-500/20" },
@@ -204,7 +207,7 @@ export default function Home() {
         </section>
 
       {/* QUICK STATS - Premium Cards */}
-      <section className="px-6 max-w-7xl mx-auto -mt-20 relative z-10">
+      <section className="px-6 max-w-7xl mx-auto mt-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -287,6 +290,61 @@ export default function Home() {
             </div>
           </div>
         </motion.div>
+      </section>
+
+      {/* DAILY PROMPT + GUIDES */}
+      <section className="px-6 max-w-7xl mx-auto mt-24 grid lg:grid-cols-2 gap-8">
+        <DailyPrompt />
+        <div className="rounded-4xl border border-white/10 bg-[var(--card)]/70 backdrop-blur-xl p-6 md:p-8 shadow-[0_30px_120px_rgba(15,23,42,0.35)] flex flex-col gap-6">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-[var(--text-light)]">Guide studio</p>
+              <h2 className="text-2xl font-bold">Evergreen Playbooks</h2>
+              <p className="text-sm text-[var(--text-light)] mt-1">SEO-rich long reads that link to stories, prompts, and confessions.</p>
+            </div>
+            <span className="text-4xl">🧭</span>
+          </div>
+
+          {featuredGuides.length > 0 && (
+            <Link
+              href={`/guides/${featuredGuides[0].slug}`}
+              className="relative overflow-hidden rounded-3xl border border-[var(--accent)]/20 bg-gradient-to-br from-[var(--accent)]/10 via-rose-500/5 to-transparent p-5 shadow-inner hover:border-[var(--accent)]/40 transition-all"
+            >
+              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-[var(--text-light)]">
+                <span>{featuredGuides[0].heroEmoji}</span>
+                <span>{featuredGuides[0].readTime}</span>
+                <span>Updated {new Date(featuredGuides[0].lastUpdated).toLocaleDateString()}</span>
+              </div>
+              <h3 className="text-xl font-semibold mt-3">{featuredGuides[0].title}</h3>
+              <p className="text-sm text-[var(--text-light)] mt-2 line-clamp-3">{featuredGuides[0].excerpt}</p>
+              <div className="mt-4 text-xs text-[var(--accent)] font-semibold">Open playbook →</div>
+            </Link>
+          )}
+
+          <div className="grid gap-3">
+            {featuredGuides.slice(1).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="flex items-start gap-3 rounded-2xl border border-white/10 p-4 hover:border-[var(--accent)]/40 transition-all"
+              >
+                <span className="text-2xl">{guide.heroEmoji}</span>
+                <div>
+                  <p className="text-xs text-[var(--text-light)] uppercase tracking-[0.3em]">{guide.readTime}</p>
+                  <h4 className="text-base font-semibold mt-1">{guide.title}</h4>
+                  <p className="text-xs text-[var(--text-light)] mt-1 line-clamp-2">{guide.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/guides"
+            className="mt-auto px-5 py-3 rounded-full border border-[var(--accent)]/40 text-[var(--accent)] font-semibold text-center hover:bg-[var(--accent)]/10 transition-all"
+          >
+            View all guides
+          </Link>
+        </div>
       </section>
 
       {/* MOOD EXPLORER - Interactive Discovery */}

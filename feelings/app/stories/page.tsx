@@ -93,33 +93,71 @@ export default function StoriesPage() {
           }}
         />
 
-        <div className="relative z-20 max-w-4xl">
+        <div className="relative z-20 max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+            className="inline-block mb-6 will-change-transform"
+            style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
+          >
+            <span className="px-4 py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-semibold border border-[var(--accent)]/20">
+              📖 Curated Story Library
+            </span>
+          </motion.div>
+
           <motion.h1
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-5xl md:text-7xl font-bold bg-[var(--accent)] bg-clip-text text-transparent drop-shadow-xl will-change-transform"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight will-change-transform"
             style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
           >
-            Stories That Touch the Heart
+            <span className="text-[var(--text)]">Stories Crafted for</span>
+            <br />
+            <span className="bg-[var(--accent)] bg-clip-text text-transparent">
+              Every Feeling
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
-            className="mt-6 text-lg md:text-xl text-[var(--text-light)] max-w-2xl mx-auto will-change-transform"
+            className="mt-6 text-xl md:text-2xl text-[var(--text-light)] max-w-3xl mx-auto leading-relaxed will-change-transform"
             style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
           >
-            Discover hand-picked stories of love, heartbreak, and unforgettable moments
+            Sink into cinematic love letters, raw heartbreak diaries, and quiet moments of healing—updated daily so there’s always a story that mirrors exactly how you feel.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+            className="mt-10 flex flex-wrap justify-center gap-4 will-change-transform"
+            style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
+          >
+            <Link
+              href="#stories"
+              className="px-8 py-4 rounded-full bg-[var(--accent)] text-white text-lg font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105"
+            >
+              Browse Collections →
+            </Link>
+            <Link
+              href={`/stories/${featured.id}`}
+              className="px-8 py-4 rounded-full border-2 border-white/20 text-[var(--text)] text-lg font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all hover:scale-105"
+            >
+              Jump to Featured
+            </Link>
+          </motion.div>
+          
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
       </section>
 
       {/* QUICK STATS - Premium Design */}
-      <section className="px-6 max-w-7xl mx-auto -mt-16 relative z-10">
+      <section className="px-6 max-w-7xl mx-auto mt-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

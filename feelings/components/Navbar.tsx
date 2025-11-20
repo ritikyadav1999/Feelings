@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { useState, useEffect, useRef } from "react";
 import SearchModal from "@/components/SearchModal";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -16,6 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const themeMenuRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
+  const { user, logout } = useAuth();
 
   // Smooth scroll-based size transformations
   const navbarPadding = useTransform(scrollY, [0, 100], [20, 8]); // py-5 (20px) to py-2 (8px)
@@ -51,15 +53,33 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [themeMenuOpen]);
 
+  // Keyboard shortcut: Cmd/Ctrl + K to open search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const links = [
     { href: "/", label: "Home" },
     { href: "/trending", label: "Trending", icon: "🔥", special: true },
+    { href: "/guides", label: "Guides" },
     { href: "/stories", label: "Stories" },
     { href: "/confessions", label: "Confessions" },
     { href: "/advice", label: "Advice" },
-    { href: "/themes", label: "Themes" },
-
   ];
+
+  const authLinks = [
+    { href: "/login", label: "Log in", variant: "ghost" as const },
+    { href: "/signup", label: "Sign up", variant: "solid" as const },
+  ];
+
+  const userInitial = user?.name?.charAt(0).toUpperCase() ?? user?.email?.charAt(0).toUpperCase() ?? "F";
 
   const themes = [
     // Soft Romantic Themes
@@ -337,9 +357,68 @@ export default function Navbar() {
                         ))}
                       </div>
                     </div>
+
+                    {/* View All Themes Link at Bottom */}
+                    <div className="sticky bottom-0 bg-[var(--card)]/95 backdrop-blur-xl border-t border-[var(--accent)]/10 px-4 py-3">
+                      <Link
+                        href="/themes"
+                        onClick={() => setThemeMenuOpen(false)}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent)]/10 to-pink-500/10 border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-semibold hover:bg-[var(--accent)]/20 transition-all group"
+                      >
+                        <span>🎨</span>
+                        <span>View All Themes</span>
+                        <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
+            </div>
+
+            {/* Auth Links */}
+            <div className="hidden xl:flex items-center gap-2 ml-4">
+              {user ? (
+                <>
+                  <Link
+                    href="/profile"
+                    className="flex items-center gap-3 rounded-full border border-[var(--accent)]/20 px-4 py-2 bg-[var(--card)]/60 text-[var(--text)] hover:border-[var(--accent)]/50 transition-all"
+                  >
+                    <span
+                      className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white"
+                      style={{ backgroundColor: user.avatarColor }}
+                    >
+                      {userInitial}
+                    </span>
+                    <div className="text-left">
+                      <p className="text-sm font-semibold leading-tight">{user.name}</p>
+                      <p className="text-xs text-[var(--text-light)]">View profile</p>
+                    </div>
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="rounded-full px-4 py-2 border border-[var(--accent)]/40 text-[var(--text)] text-sm font-semibold hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                authLinks.map((auth) => (
+                  <Link
+                    key={auth.href}
+                    href={auth.href}
+                    className={`rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 border flex items-center gap-2 ${
+                      auth.variant === "solid"
+                        ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-[0_6px_20px_rgba(249,115,22,0.25)] hover:shadow-[0_12px_28px_rgba(249,115,22,0.35)]"
+                        : "bg-transparent text-[var(--text)] border-[var(--accent)]/30 hover:border-[var(--accent)]/60 hover:text-[var(--accent)]"
+                    }`}
+                  >
+                    <span>{auth.label}</span>
+                    <span className="text-xs opacity-70">→</span>
+                  </Link>
+                ))
+              )}
             </div>
           </div>
 
@@ -483,6 +562,76 @@ export default function Navbar() {
                         </motion.button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Mobile Auth Links */}
+                  <div className="pt-4 mt-2 border-t border-[var(--accent)]/10 space-y-2">
+                    {user ? (
+                      <>
+                        <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[var(--card)]/70 border border-[var(--accent)]/20">
+                          <span
+                            className="w-12 h-12 rounded-full flex items-center justify-center text-base font-bold text-white"
+                            style={{ backgroundColor: user.avatarColor }}
+                          >
+                            {userInitial}
+                          </span>
+                          <div>
+                            <p className="text-sm font-semibold">{user.name}</p>
+                            <p className="text-xs text-[var(--text-light)]">{user.email}</p>
+                          </div>
+                        </div>
+                        <Link
+                          href="/profile"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center justify-between px-4 py-3 rounded-xl border border-[var(--accent)]/30 text-sm font-semibold text-[var(--text)]"
+                        >
+                          <span>Profile</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </Link>
+                        <button
+                          onClick={() => {
+                            logout();
+                            setMenuOpen(false);
+                          }}
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--accent)]/30 text-sm font-semibold text-[var(--accent)] bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20 transition-colors"
+                        >
+                          Logout
+                        </button>
+                      </>
+                    ) : (
+                      authLinks.map((auth, idx) => (
+                        <motion.div
+                          key={auth.href}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: (links.length + idx) * 0.05 }}
+                        >
+                          <Link
+                            href={auth.href}
+                            onClick={() => setMenuOpen(false)}
+                            className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-semibold transition-all ${
+                              auth.variant === "solid"
+                                ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-[0_10px_24px_rgba(249,115,22,0.3)]"
+                                : "text-[var(--text)] border-[var(--accent)]/30 hover:border-[var(--accent)]/60"
+                            }`}
+                          >
+                            <span>{auth.label}</span>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth={2}
+                              className="w-4 h-4"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                          </Link>
+                        </motion.div>
+                      ))
+                    )}
                   </div>
                 </div>
               </motion.div>
